@@ -525,14 +525,29 @@ async def get_map_locations(
     db: AsyncSession,
     category: str | None = None,
     map_name: str | None = None,
+    category_prefix: str | None = None,
 ):
     """Run the get map locations operation."""
     statement = select(MapLocations)
     if category:
         statement = statement.where(MapLocations.Category == category)
+    if category_prefix:
+        statement = statement.where(MapLocations.Category.startswith(category_prefix))
     if map_name:
         statement = statement.where(MapLocations.Map == map_name)
     return await apaginate(db, statement)
+
+
+async def get_map_location_categories(
+    db: AsyncSession,
+    category_prefix: str | None = None,
+) -> list[str]:
+    """Run the get map location categories operation."""
+    statement = select(MapLocations.Category).distinct().order_by(MapLocations.Category)
+    if category_prefix:
+        statement = statement.where(MapLocations.Category.startswith(category_prefix))
+    result = await db.exec(statement)
+    return list(result.all())
 
 
 async def get_all(db: AsyncSession, name, lang: str = "en"):
@@ -564,6 +579,7 @@ async def get_all(db: AsyncSession, name, lang: str = "en"):
 
 async def get_autocomplete(db: AsyncSession, category: str, name: str, lang: str = "en"):
     """Run the get autocomplete operation."""
+    name = name or "%"
     localized_map = {
         "palname": (PalsI18n, PalsI18n.Name),
         "bossname": (BossPalsI18n, BossPalsI18n.Name),
@@ -595,6 +611,39 @@ async def get_autocomplete(db: AsyncSession, category: str, name: str, lang: str
         if lang != "en":
             statement = statement.where(source_model.LanguageCode == lang)
         return await _paginate_scalar_autocomplete(db, statement)
+
+    if category == "maplocationcategory":
+        return await _paginate_scalar_autocomplete(
+            db,
+            select(MapLocations.Category)
+            .where(MapLocations.Category.like(f"{name}%"))
+            .order_by(MapLocations.Category.asc())
+            .distinct(),
+        )
+    elif category == "resourcecategory":
+        prefixed_name = name if name.startswith("resource_") else f"resource_{name}"
+        resource_category = func.replace(MapLocations.Category, "resource_", "")
+        return await _paginate_scalar_autocomplete(
+            db,
+            select(resource_category)
+            .where(
+                MapLocations.Category.like("resource_%"),
+                MapLocations.Category.like(f"{prefixed_name}%"),
+            )
+            .order_by(resource_category.asc())
+            .distinct(),
+        )
+    elif category == "resourcelocation":
+        return await _paginate_scalar_autocomplete(
+            db,
+            select(MapLocations.Name)
+            .where(
+                MapLocations.Category.like("resource_%"),
+                MapLocations.Name.like(f"{name}%"),
+            )
+            .order_by(MapLocations.Name.asc())
+            .distinct(),
+        )
 
     if lang != "en" and category in localized_map:
         model, column = localized_map[category]

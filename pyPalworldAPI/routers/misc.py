@@ -1,7 +1,7 @@
 r"""Provide misc helpers."""
 
 import os
-from typing import Literal, Union
+from typing import Union
 
 from fastapi import APIRouter, Depends, Query, Security, status
 from sqlmodel.ext.asyncio.session import AsyncSession
@@ -278,65 +278,6 @@ async def getnpc(
             },
             headers=None,
         )
-    if len(item.items) != 0:
-        return item
-    else:
-        raise APIError(
-            status_code=status.HTTP_404_NOT_FOUND,
-            content={
-                "status": status.HTTP_404_NOT_FOUND,
-                "message": "Nothing Found.",
-            },
-            headers=None,
-        )
-
-
-@router.get(
-    "/map-locations/",
-    response_model=Page[models.MapLocations],
-    response_model_exclude_none=True,
-    summary="Lookup Map Locations",
-)
-async def get_map_locations(
-    category: str | None = Query(
-        None,
-        description="Filter locations by category.",
-    ),
-    map: Literal["world", "tree"] | None = Query(
-        None,
-        description="Filter locations to the world or tree map.",
-    ),
-    db: AsyncSession = Depends(get_session),
-):
-    r"""Lookup map location info.
-
-    \f.
-
-    Parameters
-    ----------
-    category : str | None
-        Optional category filter.
-    map : {"world", "tree"} | None
-        Optional map filter.
-    page : int, default: 1
-        Page number to return
-    size: int, default: 50
-        Items to return on the page
-
-    Returns
-    -------
-    json
-
-    Raises
-    ------
-    APIError
-        HTTP responses with errors.
-    RequestValidationError
-        When a request contains invalid data.
-
-
-    """
-    item = await palapi_query.get_map_locations(db, category=category, map_name=map)
     if len(item.items) != 0:
         return item
     else:

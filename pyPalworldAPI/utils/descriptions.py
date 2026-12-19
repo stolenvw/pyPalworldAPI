@@ -5,7 +5,7 @@ A Palworld data API for apps and bots, with pals, items, breeding, and optional 
 
 ### Note: _Some Null items will not be in json response_
 
-_Parsed game data v1.0.1.100619_
+_Parsed game data v1.1.0.106683_
 
 """
 
@@ -18,6 +18,10 @@ tags_metadata = [
     {
         "name": "Misc",
         "description": "Miscellaneous.",
+    },
+    {
+        "name": "Map Locations",
+        "description": "World and World Tree map locations, including resources.",
     },
     {
         "name": "AutoComplete",
@@ -34,6 +38,10 @@ oauth_tags_metadata = [
     {
         "name": "Misc",
         "description": "Miscellaneous.",
+    },
+    {
+        "name": "Map Locations",
+        "description": "World and World Tree map locations, including resources.",
     },
     {
         "name": "AutoComplete",

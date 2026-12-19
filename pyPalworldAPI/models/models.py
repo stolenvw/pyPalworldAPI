@@ -194,7 +194,7 @@ class Pals(SQLModel, table=True):
     Size: str = Field(sa_type=String(2), description="EPalSizeType")
     Maps: dict[str, str] = Field(sa_column=Column(JSON))
     Breeding: SerializeAsAny[PalBreeding] = Field(sa_column=Column(JSON))
-    AIResponse: str = Field(sa_type=String(20))
+    AIResponse: str = Field(sa_type=String(50))
     Nocturnal: bool
     Predator: bool
     NooseTrap: bool
@@ -229,7 +229,7 @@ class BossPals(SQLModel, table=True):
     Size: str = Field(sa_type=String(2), description="EPalSizeType")
     BattleBGM: str = Field(sa_type=String(50), description="Boss battle location.")
     Maps: dict[str, str] = Field(sa_column=Column(JSON))
-    AIResponse: str = Field(sa_type=String(20))
+    AIResponse: str = Field(sa_type=String(50))
     Nocturnal: bool
     Predator: bool
     NooseTrap: bool
@@ -451,6 +451,9 @@ class AutoCompleteModels(str, Enum):
     buildcategory = "buildcategory"
     elixir = "elixir"
     npc = "npc"
+    maplocationcategory = "maplocationcategory"
+    resourcecategory = "resourcecategory"
+    resourcelocation = "resourcelocation"
 
 
 class ItemsI18n(SQLModel, table=True):

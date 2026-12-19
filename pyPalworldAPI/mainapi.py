@@ -14,7 +14,16 @@ from fastapi_pagination import add_pagination
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from pyPalworldAPI.models import auth_models, models
-from pyPalworldAPI.routers import admin, autocomplete, items, misc, oauth2, pals, user
+from pyPalworldAPI.routers import (
+    admin,
+    autocomplete,
+    items,
+    map_locations,
+    misc,
+    oauth2,
+    pals,
+    user,
+)
 from pyPalworldAPI.utils import auth as auth_utils
 from pyPalworldAPI.utils import descriptions
 from pyPalworldAPI.utils.customexception import APIError
@@ -100,6 +109,7 @@ if os.getenv("COMPOSE_PROFILES") == "USE_OAUTH2":
 
 app.include_router(autocomplete.router)
 app.include_router(items.router)
+app.include_router(map_locations.router)
 app.include_router(misc.router)
 app.include_router(pals.router)
 
