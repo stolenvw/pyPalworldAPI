@@ -28,17 +28,25 @@ Example:
 /pals/?name=棉悠悠&lang=zh-Hans
 ```
 
+## Finding resources
+
+Start with the [curl](http.md#finding-resources) or [Python](python.md#finding-resources) example. Category lists return full keys such as `resource_chromite`. For autocomplete, choose the result you need:
+
+| Category | Example result |
+| --- | --- |
+| `maplocationcategory` | `resource_chromite` |
+| `resourcecategory` | `chromite` |
+| `resourcelocation` | `Chromite` |
+
+Location lookups and these three autocomplete categories use the bundled names and keys, regardless of `lang`.
+
 ## Notes
 
 > [!IMPORTANT]
 > If `COMPOSE_PROFILES=USE_OAUTH2`, data routes require `Authorization: Bearer ACCESS-TOKEN`.
 
-- Data-route examples work whether OAuth is enabled or disabled.
 - OAuth, user, and admin examples apply only when `COMPOSE_PROFILES=USE_OAUTH2`.
-- When OAuth is enabled, the same data routes shown in these examples require `Authorization: Bearer ACCESS-TOKEN`.
-- `map-locations` currently uses `map=world` or `map=tree`.
-- Current shipped `map-locations` categories are `dungeon`, `fast_travel`, `lifmunk_effigy`, `note`, `tower`, and `treasure_map`.
-- Most protected routes use `Authorization: Bearer ACCESS-TOKEN`.
+- Both location lookups accept `map=world` or `map=tree`. Omit `map` to search both.
 - `/oauth2/validate` is a special case and expects `Authorization: OAuth ACCESS-TOKEN`.
 - `/breeding/` still accepts the legacy `name` query parameter as an alias for `egg`, but it is deprecated in the shipped API and will be removed in a future version.
 - `skill` autocomplete supports localized Pal skill names when a supported `lang` value is supplied.

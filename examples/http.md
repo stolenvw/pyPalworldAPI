@@ -100,6 +100,21 @@ curl -X 'GET' \
   -H 'Accept: application/json'
 ```
 
+### Finding resources
+
+The first two requests return arrays of category keys. The remaining requests return pages.
+
+```bash
+curl 'http://127.0.0.1/map-location-categories/'
+curl 'http://127.0.0.1/resource-locations/categories/'
+curl 'http://127.0.0.1/resource-locations/?resource=chromite&map=world&page=1&size=10'
+curl 'http://127.0.0.1/autocomplete/maplocationcategory/?name=resource_ch'
+curl 'http://127.0.0.1/autocomplete/resourcecategory/?name=ch'
+curl 'http://127.0.0.1/autocomplete/resourcelocation/?name=Chr'
+```
+
+Use the returned `MapImage` path for the overlay. For example, the world map for Chromite is at `/public/images/resource_maps/map_locations_resource_chromite_world.png`.
+
 ### Autocomplete
 
 ```bash

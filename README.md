@@ -7,7 +7,7 @@ A Palworld data API for apps and bots, with pals, items, breeding, and optional 
 ![GitHub repo size](https://img.shields.io/github/repo-size/stolenvw/pyPalworldAPI)
 ![GitHub License](https://img.shields.io/github/license/stolenvw/pyPalworldAPI)
 ![Static Badge](https://img.shields.io/badge/%3E%3D3.12-gray?logo=python&label=Python&labelColor=gray&color=purple)
-![Static Badge](https://img.shields.io/badge/v1.0.1.100619-gray?label=Game%20Data&labelColor=gray&color=blue)
+![Game Data](https://img.shields.io/badge/v1.1.0.106683-gray?label=Game%20Data&labelColor=gray&color=blue)
 </div>
 
 ## Overview
@@ -36,9 +36,14 @@ docker compose up
 > [!TIP]
 > Use `docker compose up --build` after changing the Dockerfile, Python dependencies, or application code that needs a fresh image build.
 
+> [!IMPORTANT]
+> MySQL automatically decompresses and imports [PalAPI.sql.gz](mysqldb/PalAPI.sql.gz) when Compose initializes an empty game database volume. Leave the file compressed and keep only one copy in `mysqldb/` to avoid importing it twice.
+>
+> **Upgrading an existing installation?** Rebuilding the API does not refresh an existing database. Back up your game database, [import the snapshot](#run-without-docker) into an empty database, grant the API user access, and point `MYSQL_DATABASE` at it before restarting the API. Keep the OAuth database and its volume separate.
+
 ### Run Locally
 
-If you want to run without Docker, install [uv](https://docs.astral.sh/uv/), import [PalAPI.sql](mysqldb/PalAPI.sql) into MySQL, keep `.env` in the project root, and run:
+If you want to run without Docker, install [uv](https://docs.astral.sh/uv/), [import the compressed MySQL snapshot](#run-without-docker), keep `.env` in the project root, and run:
 
 ```bash
 uv sync --no-dev
@@ -62,7 +67,7 @@ uv run --no-sync uvicorn pyPalworldAPI.mainapi:app --host 0.0.0.0 --port 8000
 > [!IMPORTANT]
 > OAuth, user, and admin routes are available only when `COMPOSE_PROFILES=USE_OAUTH2`.
 
-- Core data routes are always available: `/pals/`, `/bosspals/`, `/breeding/`, `/sickness/`, `/items/`, `/crafting/`, `/gear/`, `/foodeffect/`, `/tech/`, `/build/`, `/passive/`, `/npc/`, `/elixir/`, `/map-locations/`, `/all/{category}`, `/autocomplete/{category}/`, and `/health`.
+- The [core routes](#core-routes) are registered in both modes. With OAuth enabled, data and category requests require a Bearer token with `APIUser:Read`. The health check stays public.
 - OAuth and user-management routes are available when `COMPOSE_PROFILES=USE_OAUTH2`: `/oauth2/*`, `/user/*`, and `/admin/*`.
 - Built-in docs are optional. `/docs` and `/redoc` are controlled by `.env` and may be disabled, so this README includes a compact route reference and [examples/](examples/README.md) includes longer request examples.
 
@@ -131,6 +136,9 @@ Examples below use `http://127.0.0.1` as the local base URL.
 | `/npc/` | Look up NPCs | `name`, `lang`, `page`, `size` |
 | `/elixir/` | Look up elixirs | `name`, `lang`, `page`, `size` |
 | `/map-locations/` | Look up map locations | `category`, `map`, `page`, `size` |
+| `/resource-locations/` | Look up resource nodes | `resource`, `map`, `page`, `size` |
+| `/map-location-categories/` | List category keys | `resources_only` |
+| `/resource-locations/categories/` | List resource category keys | None |
 | `/all/{category}` | Paginate a full category | `lang`, `page`, `size` |
 | `/autocomplete/{category}/` | Autocomplete helper | `name`, `lang`, `page`, `size` |
 | `/health` | Health check | none |
@@ -138,7 +146,9 @@ Examples below use `http://127.0.0.1` as the local base URL.
 ### `map-locations` Values
 
 - `map`: `world`, `tree`
-- Current shipped `category` values: `dungeon`, `fast_travel`, `lifmunk_effigy`, `note`, `tower`, `treasure_map`
+- Use `/map-location-categories/` to discover full category keys such as `fast_travel`, `fishing_spot`, and `resource_chromite`. Both category routes return sorted JSON arrays, not pages.
+- Use `category=resource_chromite` on `/map-locations/`. On `/resource-locations/`, either `resource=chromite` or `resource=resource_chromite` works. A lookup with no matches returns HTTP 404.
+- Resolve `Image` (marker) and `MapImage` (overlay) against the API origin. Location routes and their autocomplete values are not localized.
 
 > [!WARNING]
 > `/breeding/` still accepts the legacy `name` query parameter as an alias for `egg`, but it is marked deprecated in the shipped API and will be removed in a future version. Prefer `egg`, or use `p1` and `p2` for parent-pair lookups.
@@ -149,7 +159,7 @@ Examples below use `http://127.0.0.1` as the local base URL.
 
 ### `autocomplete/{category}` Values
 
-`palname`, `paldexkey`, `bossname`, `sickness`, `skill`, `passiveskill`, `itemname`, `itemtype`, `crafting`, `gear`, `food`, `tech`, `buildname`, `buildcategory`, `elixir`, `npc`
+`palname`, `paldexkey`, `bossname`, `sickness`, `skill`, `passiveskill`, `itemname`, `itemtype`, `crafting`, `gear`, `food`, `tech`, `buildname`, `buildcategory`, `elixir`, `npc`, `maplocationcategory`, `resourcecategory`, `resourcelocation`
 
 ### OAuth and User Routes
 
@@ -244,7 +254,14 @@ You will need your own MySQL server.
 uv sync --no-dev
 ```
 
-5. Import [PalAPI.sql](mysqldb/PalAPI.sql) into your MySQL server.
+5. Create an empty game database and import [PalAPI.sql.gz](mysqldb/PalAPI.sql.gz). From the project root in Bash, replace `YOUR_USER` and `PalAPI` with your MySQL username and database name:
+
+```bash
+gzip -dc mysqldb/PalAPI.sql.gz | mysql -u YOUR_USER -p PalAPI
+```
+
+   Alternatively, extract the archive outside `mysqldb/` and import the resulting SQL file with your MySQL client.
+
 6. Run the following commands from the project root.
 
 If not using a reverse proxy:

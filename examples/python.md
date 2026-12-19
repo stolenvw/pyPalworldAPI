@@ -134,6 +134,30 @@ async def get_map_locations():
 asyncio.run(get_map_locations())
 ```
 
+### Finding resources
+
+Use the shared helper above. The category endpoints return lists; the location and autocomplete endpoints return pages.
+
+```python
+async def find_resources():
+    await get_json("GET", "/map-location-categories/", params={"resources_only": "true"})
+    await get_json("GET", "/resource-locations/categories/")
+    await get_json(
+        "GET",
+        "/resource-locations/",
+        params={"resource": "chromite", "map": "world", "page": 1, "size": 10},
+    )
+    for category, prefix in [
+        ("maplocationcategory", "resource_ch"),
+        ("resourcecategory", "ch"),
+        ("resourcelocation", "Chr"),
+    ]:
+        await get_json("GET", f"/autocomplete/{category}/", params={"name": prefix})
+
+
+asyncio.run(find_resources())
+```
+
 ### Autocomplete
 
 ```python

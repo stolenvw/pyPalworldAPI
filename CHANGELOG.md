@@ -10,9 +10,25 @@ and may be less complete than newer releases.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
+### Added
+
+- Find resource nodes by resource and map with `/resource-locations/`. Discover available categories with `/map-location-categories/` and `/resource-locations/categories/`.
+- Autocomplete map category keys, short resource keys, and resource names with `maplocationcategory`, `resourcecategory`, and `resourcelocation`.
+- Added resource, fishing, egg, and loot locations to the SQL snapshot, bringing coverage to 34,640 locations across 39 categories.
+
 ### Changed
 
-- Updated dev dependencies: `aiohttp` from `3.10.0` to `3.14.2` and `pytest` from `8.3.2` to `9.1.1`.
+- The MySQL snapshot now ships as `mysqldb/PalAPI.sql.gz`. Docker Compose imports it automatically on first initialization. For manual imports, decompress it first or pipe it into MySQL.
+- Refreshed the English and Simplified Chinese data, icons, and Pal maps for Palworld `v1.1.0.106683`.
+- Moved location overlays from `/public/images/maps/` to `/public/images/map_locations/` and `/public/images/resource_maps/`. Use each location's `MapImage` path instead of constructing a URL.
+- Updated the FastAPI and SQLAlchemy stacks and development tools. Install from `uv.lock` with `uv sync` instead of `requirements.txt`.
+
+### Fixed
+
+- Widened `AIResponse` to 50 characters in `pals` and `bosspals` so longer game values import without truncation.
+- Removed duplicate resource placements from the bundled location data.
 
 ## [0.2.0] - 2026-07-20
 
