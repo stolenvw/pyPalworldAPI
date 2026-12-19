@@ -1,14 +1,29 @@
-.vscode
-dev/*
+# Local development tools and test suite
+/.vscode/
+/dev/
+/tests/
+
+# Local configuration, including pyPalworldAPI/.env
 .env
+.env.*
+!.env.example
 dev.env
-# Python-generated files
+
+# Python and uv
+/.venv/
 __pycache__/
 *.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+/.pytest_cache/
+/.ruff_cache/
+/.mypy_cache/
 
-# Virtual environments
-.venv
+# Coverage reports
+/.coverage
+/.coverage.*
+/coverage.xml
+/htmlcov/
+
+# Distribution artifacts
+/dist/
+/wheels/
+*.egg-info
