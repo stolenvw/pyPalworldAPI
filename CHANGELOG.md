@@ -10,6 +10,16 @@ and may be less complete than newer releases.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-19
+
+### Changed
+
+- Updated the locked development dependencies `certifi`, `multidict`, `soupsieve`, and `urllib3` to address nine Dependabot alerts.
+
+### Fixed
+
+- Restored 65 building icons referenced by the v0.3.0 database and corrected the Git ignore rules that excluded them. Update the API files or rebuild the container to serve the icons. No database reload is needed for upgrades from v0.3.0.
+
 ## [0.3.0] - 2026-12-19
 
 ### Added
