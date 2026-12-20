@@ -124,7 +124,7 @@ Examples below use `http://127.0.0.1` as the local base URL.
 | :---- | :------ | :--------------- |
 | `/pals/` | Look up pals | `name`, `dexkey`, `type`, `suitability`, `drop`, `skill`, `nocturnal`, `lang`, `page`, `size` |
 | `/bosspals/` | Look up boss pals | `name`, `type`, `suitability`, `drop`, `skill`, `nocturnal`, `lang`, `page`, `size` |
-| `/breeding/` | Find breeding combinations by egg pal or parent pair | `egg` or `p1`+`p2`, `lang`, `page`, `size` |
+| `/breeding/` | Find combinations by offspring, one parent or both parents in either order | `egg`, `p1`, `p2`, `lang`, `page`, `size` |
 | `/sickness/` | Look up sickness data | `name`, `lang`, `page`, `size` |
 | `/items/` | Look up items | `name`, `type`, `lang`, `page`, `size` |
 | `/crafting/` | Look up crafting recipes | `name`, `lang`, `page`, `size` |
@@ -142,6 +142,9 @@ Examples below use `http://127.0.0.1` as the local base URL.
 | `/all/{category}` | Paginate a full category | `lang`, `page`, `size` |
 | `/autocomplete/{category}/` | Autocomplete helper | `name`, `lang`, `page`, `size` |
 | `/health` | Health check | none |
+
+Use `/pals/?dexkey=-1` to list the 11 unnumbered Terraria creatures. They appear
+as breeding parents, not as offspring.
 
 ### `map-locations` Values
 

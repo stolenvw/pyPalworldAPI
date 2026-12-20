@@ -1,6 +1,6 @@
 [project]
 name = "pyPalworldAPI"
-version = "0.3.1"
+version = "0.3.2"
 description = "A Palworld data API for apps and bots, with pals, items, breeding, and optional OAuth2."
 authors = [{ name = "Stolenvw" }]
 readme = "README.md"

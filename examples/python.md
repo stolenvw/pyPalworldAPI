@@ -104,6 +104,19 @@ asyncio.run(get_breeding_by_egg())
 
 The legacy `/breeding/?name=...` alias is deprecated in the shipped API and will be removed in a future version. Use `egg`, or use `p1` and `p2` for parent-pair lookups.
 
+### Breeding by parents
+
+Blue Slime and Fuack produce Mau. Swapping `p1` and `p2` gives the same result.
+
+```python
+asyncio.run(get_json(
+    "GET",
+    "/breeding/",
+    headers={"Accept": "application/json"},
+    params={"p1": "Blue Slime", "p2": "Fuack"},
+))
+```
+
 ### Full category pagination
 
 ```python

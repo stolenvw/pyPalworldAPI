@@ -48,7 +48,8 @@ Location lookups and these three autocomplete categories use the bundled names a
 - OAuth, user, and admin examples apply only when `COMPOSE_PROFILES=USE_OAUTH2`.
 - Both location lookups accept `map=world` or `map=tree`. Omit `map` to search both.
 - `/oauth2/validate` is a special case and expects `Authorization: OAuth ACCESS-TOKEN`.
-- `/breeding/` still accepts the legacy `name` query parameter as an alias for `egg`, but it is deprecated in the shipped API and will be removed in a future version.
+- Use `/pals/?dexkey=-1` to list the 11 Terraria creatures available as breeding parents.
+- For `/breeding/`, use `egg` for offspring (the `name` alias is deprecated). Supply either parent alone or both in any order. See [HTTP](http.md#breeding-by-parents) and [Python](python.md#breeding-by-parents).
 - `skill` autocomplete supports localized Pal skill names when a supported `lang` value is supplied.
 - `npc` autocomplete is available again in the current shipped query behavior.
 - `/passive/` accepts `lang`, but passive skill lookups currently return the default English passive skill data.

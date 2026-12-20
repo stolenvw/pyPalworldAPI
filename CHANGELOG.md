@@ -10,6 +10,24 @@ and may be less complete than newer releases.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-19
+
+> **Upgrading?** [Refresh the game database](README.md#fastest-start) to use the new data. Rebuilding the API alone does not update an existing database.
+
+### Added
+
+- Added 11 unnumbered Terraria creatures to `/pals/?dexkey=-1`, including Eye of Cthulhu and Demon Eye. They appear as breeding parents, not offspring.
+
+### Changed
+
+- The game database now includes 301 Pal records, 325 boss records and 44,851 breeding results for Palworld `1.1.0.106683`.
+
+### Fixed
+
+- Restored 17 missing Paldeck entries, including Sekhmet, and 16 boss records in English and Simplified Chinese. Restored drops for Bellanoir and Bellanoir Libero.
+- Restored the Pal Surgery Table building, Hyper Glider and Flamethrower technologies and recipes, the Flamethrower item, and two named NPC variants.
+- Corrected breeding results so Chikipi and Teafant produce Chikipi. Swapping parents still returns the same offspring without duplicate entries.
+
 ## [0.3.1] - 2026-12-19
 
 ### Changed

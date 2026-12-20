@@ -52,6 +52,15 @@ curl -X 'GET' \
 > [!WARNING]
 > The legacy `/breeding/?name=...` alias is deprecated in the shipped API and will be removed in a future version. Use `egg`, or use `p1` and `p2` for parent-pair lookups.
 
+### Breeding by parents
+
+Anubis and Aegidron produce Knocklem in either order. Use the same name twice to check a same-species pair.
+
+```bash
+curl -sS 'http://127.0.0.1/breeding/?p1=Anubis&p2=Aegidron'
+curl -sS 'http://127.0.0.1/breeding/?p1=Aegidron&p2=Aegidron'
+```
+
 ### Crafting
 
 ```bash
