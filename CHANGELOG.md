@@ -10,6 +10,15 @@ and may be less complete than newer releases.
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-22
+
+> **Upgrading?** [Refresh the game database](README.md#fastest-start) to apply these fixes. Rebuilding the API alone does not update an existing database.
+
+### Fixed
+
+- Corrected boss drops, quantities and rates in English and Simplified Chinese. Boss lookups and `drop` filters now use the boss's own default loot when available, excluding zero-rate slots and level- or area-specific rewards.
+- Golden Chikipi and Boss Golden Chikipi now have distinct names in both languages. Their Lucky Chikipi skill describes Golden Egg production, and the boss drops a Golden Egg and 1–2 Ancient Civilization Parts.
+
 ## [0.3.2] - 2026-12-19
 
 > **Upgrading?** [Refresh the game database](README.md#fastest-start) to use the new data. Rebuilding the API alone does not update an existing database.

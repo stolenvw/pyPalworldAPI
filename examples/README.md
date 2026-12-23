@@ -28,6 +28,13 @@ Example:
 /pals/?name=棉悠悠&lang=zh-Hans
 ```
 
+## Golden Chikipi and boss drops
+
+Use the name for the selected language: `Golden Chikipi` or `黄金皮皮鸡` on `/pals/`,
+and `Boss Golden Chikipi` or `首领黄金皮皮鸡` on `/bosspals/`. The `drop` filter
+also uses localized item names. See [curl](http.md#golden-chikipi-and-boss-drops)
+and [Python](python.md#golden-chikipi-and-boss-drops).
+
 ## Finding resources
 
 Start with the [curl](http.md#finding-resources) or [Python](python.md#finding-resources) example. Category lists return full keys such as `resource_chromite`. For autocomplete, choose the result you need:

@@ -146,6 +146,10 @@ Examples below use `http://127.0.0.1` as the local base URL.
 Use `/pals/?dexkey=-1` to list the 11 unnumbered Terraria creatures. They appear
 as breeding parents, not as offspring.
 
+Use `name` to distinguish Golden Chikipi from Chikipi because both share Paldeck number 003.
+The `/bosspals/` drop filter searches default loot, not area- or level-specific rewards.
+See [Golden Chikipi and boss drop examples](examples/README.md#golden-chikipi-and-boss-drops).
+
 ### `map-locations` Values
 
 - `map`: `world`, `tree`

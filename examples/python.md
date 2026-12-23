@@ -72,6 +72,18 @@ async def get_pals_zh_hans():
 asyncio.run(get_pals_zh_hans())
 ```
 
+### Golden Chikipi and boss drops
+
+Use the shared helper to look up the boss and then find bosses that drop Ancient Civilization Parts in Simplified Chinese.
+
+```python
+async def get_boss_drops():
+    await get_json("GET", "/bosspals/", params={"name": "首领黄金皮皮鸡", "lang": "zh-Hans"})
+    await get_json("GET", "/bosspals/", params={"drop": "古代文明部件", "lang": "zh-Hans"})
+
+asyncio.run(get_boss_drops())
+```
+
 ### Items
 
 ```python

@@ -33,6 +33,14 @@ curl -X 'GET' \
   -H 'Accept: application/json'
 ```
 
+### Golden Chikipi and boss drops
+
+```bash
+curl -sSG 'http://127.0.0.1/pals/' --data-urlencode 'name=Golden Chikipi'
+curl -sSG 'http://127.0.0.1/bosspals/' --data-urlencode 'name=Boss Golden Chikipi'
+curl -sSG 'http://127.0.0.1/bosspals/' --data-urlencode 'drop=Ancient Civilization Parts'
+```
+
 ### Items
 
 ```bash
